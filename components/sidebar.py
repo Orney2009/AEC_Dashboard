@@ -2,7 +2,8 @@ import streamlit as st
 from datetime import date
 
 
-def render_sidebar():
+def render_sidebar() -> date:
+    """Renders the sidebar and returns the reporting date picked by the user."""
     st.sidebar.title("🏗 ProControl")
 
     st.sidebar.caption("Pour une meilleure gestion de vos projets")
@@ -12,7 +13,7 @@ def render_sidebar():
     st.sidebar.caption("ID: LCT-2023-004")
 
     st.sidebar.markdown("### REPORTING DATE")
-    st.sidebar.date_input(
+    reporting_date = st.sidebar.date_input(
         " ",
         value=date.today()
     )
@@ -23,3 +24,5 @@ def render_sidebar():
 
     st.sidebar.markdown("---")
     st.sidebar.caption("Made by • Overwatch2009")
+
+    return reporting_date

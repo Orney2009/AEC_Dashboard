@@ -1,4 +1,8 @@
+from datetime import date
+
+import pandas as pd
 import streamlit as st
+from analytics.evm import compute_evm
 from components.metric_card import metric_card
 from components.table import activity_table
 from services.google_sheets import load_sheet
@@ -43,20 +47,32 @@ from services.google_sheets import load_sheet
 
 
         
-# MOCK DATA
-TOTAL_BUDGET = 500_000
-ACTUAL_COST = 270_000
-EARNED_VALUE = 260_000
-
-CPI = EARNED_VALUE / ACTUAL_COST
-SPI = 0.90  # placeholder
-        
+UNAVAILABLE = "—"
 
 
-def render_summary(tab):
+def _performance_index_card(title: str, index: float | None):
+    if index is None:
+        metric_card(title=title, value=UNAVAILABLE)
+        return
+    metric_card(
+        title=title,
+        value=f"{index:.2f}",
+        delta="Below Target" if index < 1 else "On Target",
+        delta_color="negative" if index < 1 else "positive",
+    )
+
+
+def render_summary(tab, reporting_date: date):
     with tab:
         activities_df = load_sheet(sheet_name="aec-dashboard", worksheet="Summary")
-        
+
+        try:
+            cost_df = load_sheet(sheet_name="aec-dashboard", worksheet="Cost")
+        except Exception as exc:
+            st.error(f"Unable to load Cost sheet: {exc}")
+            cost_df = pd.DataFrame()
+        evm = compute_evm(cost_df, reporting_date)
+
         # ---- STATUS BANNER ----
         status_col1, status_col2 = st.columns([3, 1])
         with status_col1:
@@ -72,40 +88,30 @@ def render_summary(tab):
         with col1:
             metric_card(
                 title="Total",
-                value=f"XOF {TOTAL_BUDGET:,.0f}"
+                value=f"XOF {evm.bac:,.0f}"
             )
 
         with col2:
             metric_card(
                 title="Dépenses actuelles",
-                value=f"XOF {ACTUAL_COST:,.0f}",
-                delta=f"{ACTUAL_COST / TOTAL_BUDGET:.1%} used"
+                value=f"XOF {evm.ac:,.0f}",
+                delta=f"{evm.ac / evm.bac:.1%} used" if evm.bac else None
             )
 
         with col3:
             metric_card(
                 title="Valeur Acquise (VA)",
-                value=f"XOF {EARNED_VALUE:,.0f}"
+                value=f"XOF {evm.ev:,.0f}"
             )
 
         with col4:
-            metric_card(
-                title="CPI (Cost)",
-                value=f"{CPI:.2f}",
-                delta="Below Target" if CPI < 1 else "On Target",
-                delta_color="positive" if CPI > 1 else "negative"
-            )
+            _performance_index_card("CPI (Cost)", evm.cpi)
 
         st.markdown("### Synthèse planning")
         # ---- KPI CARDS SCHEDULE ----
         col1, col2, col3 = st.columns([1, 1, 3])
         with col1:
-            metric_card(
-                title="SPI (Schedule)",
-                value=f"{SPI:.2f}",
-                delta="Below Target" if SPI < 1 else "On Target",
-                delta_color="positive" if SPI > 1 else "negative"
-            )
+            _performance_index_card("SPI (Schedule)", evm.spi)
 
         with col2:
             metric_card(
