@@ -4,7 +4,6 @@ from datetime import date
 
 def render_sidebar():
     st.sidebar.title("🏗 ProControl")
-    st.sidebar.page_link("main.py", label="Overview")
 
     st.sidebar.caption("Pour une meilleure gestion de vos projets")
 

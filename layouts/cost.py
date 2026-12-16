@@ -324,6 +324,6 @@ def render_cost(tab):
                 "Variance": "{:+,.0f}",
                 "Progress": "{:.0%}",
             }
-        ).applymap(_variance_style, subset=["Variance"])
+        ).map(_variance_style, subset=["Variance"])
 
         st.dataframe(styled_overruns, use_container_width=True, hide_index=True)
