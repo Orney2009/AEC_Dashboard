@@ -22,10 +22,11 @@ st.set_page_config(
 # APP ENTRY POINT
 # -------------------------
 def main():
-    render_sidebar()
+    reporting_date = render_sidebar()
 
     render_navbar(
         "Dashboard Overview",
+        reporting_date=reporting_date,
         tabs=[
             "Sythèse globale",
             "Contrôle des coûts",
