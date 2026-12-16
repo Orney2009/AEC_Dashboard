@@ -33,4 +33,4 @@ def render_schedule(tab):
         )
 
         st.markdown("#### Details")
-        st.dataframe(schedule_df, use_container_width=True, hide_index=True)
+        st.dataframe(schedule_df, width="stretch", hide_index=True)
