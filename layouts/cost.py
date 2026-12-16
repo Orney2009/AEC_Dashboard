@@ -242,7 +242,7 @@ def render_cost(tab):
                 )
                 .properties(height=260)
             )
-            st.altair_chart(cost_chart, use_container_width=True)
+            st.altair_chart(cost_chart, width="stretch")
 
         with chart_right:
             st.markdown("#### Cost Variance (CV) by Activity")
@@ -261,7 +261,7 @@ def render_cost(tab):
                 )
                 .properties(height=260)
             )
-            st.altair_chart(variance_chart, use_container_width=True)
+            st.altair_chart(variance_chart, width="stretch")
 
         monthly_df = _build_monthly_spend(cost_df)
         if cost_df.empty or monthly_df.empty:
@@ -306,7 +306,7 @@ def render_cost(tab):
             )
             .properties(height=260)
         )
-        st.altair_chart(monthly_chart, use_container_width=True)
+        st.altair_chart(monthly_chart, width="stretch")
 
         st.markdown("#### Top Cost Overruns")
         overrun_df = _build_overrun_table(cost_df)
@@ -326,4 +326,4 @@ def render_cost(tab):
             }
         ).map(_variance_style, subset=["Variance"])
 
-        st.dataframe(styled_overruns, use_container_width=True, hide_index=True)
+        st.dataframe(styled_overruns, width="stretch", hide_index=True)

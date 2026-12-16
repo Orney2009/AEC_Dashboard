@@ -6,7 +6,7 @@ def activity_table(df: pd.DataFrame):
     st.markdown("#### Activités récentes")
     st.dataframe(
         df.style.map(status_color, subset=["Status"]),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
