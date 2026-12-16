@@ -5,6 +5,14 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![Google Sheets](https://img.shields.io/badge/Google_Sheets_API-34A853?logo=googlesheets&logoColor=white)
 
+## Preview / Aperçu
+
+![Cost control: budget vs actual, CPI and SPI, cost variance by activity](docs/screenshots/cost.jpg)
+
+![Summary: key project indicators](docs/screenshots/summary.jpg)
+
+*Screens shown with demo data. · Captures réalisées avec des données de démonstration.*
+
 ## Why this project / Pourquoi ce projet
 
 **EN** · Most construction firms already track their projects in spreadsheets. Instead of asking them to change tools, ProControl reads those sheets as they are and turns them into a live dashboard for site managers and project owners: overall summary, cost control, schedule control and activity details.
