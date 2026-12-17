@@ -18,10 +18,6 @@ def render_sidebar() -> date:
         value=date.today()
     )
 
-    st.sidebar.markdown("### DATA IMPORT")
-    st.sidebar.file_uploader("BOQ / Budget", type=["csv", "xlsx"])
-    st.sidebar.file_uploader("Progress & Actuals", type=["csv", "xlsx"])
-
     st.sidebar.markdown("---")
     st.sidebar.caption("Made by • Overwatch2009")
 

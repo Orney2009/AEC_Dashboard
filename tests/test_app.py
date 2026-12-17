@@ -82,6 +82,15 @@ def test_dashboard_uses_no_deprecated_api(fake_spreadsheet, streamlit_deprecatio
     assert python_deprecations == []
 
 
+def test_sidebar_offers_no_file_import(fake_spreadsheet):
+    fake_spreadsheet(PROJECT_SHEETS)
+
+    app, _ = run_app()
+
+    assert not app.get("file_uploader")
+    assert not any("DATA IMPORT" in md.value for md in app.sidebar.markdown)
+
+
 def card(app, title):
     return next(html.value for html in app.get("html") if title in html.value)
 
